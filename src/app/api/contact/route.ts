@@ -13,22 +13,23 @@ function escapeHtml(value: string): string {
 }
 
 export async function POST(request: Request) {
-  let body: { name?: unknown; message?: unknown };
+  let body: { name?: unknown; mail?: unknown; message?: unknown };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json(
       { error: "Invalid request body." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
+  const mail = typeof body.mail === "string" ? body.mail.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  if (!name || !message) {
+  if (!name || !mail || !message) {
     return NextResponse.json(
-      { error: "Name and message are required." },
-      { status: 400 }
+      { error: "Name, mail, and message are required." },
+      { status: 400 },
     );
   }
 
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
   if (!user || !pass || pass.startsWith("replace-with-your")) {
     return NextResponse.json(
       { error: "Email is not configured yet." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
@@ -52,10 +53,10 @@ export async function POST(request: Request) {
   try {
     await transporter.sendMail({
       from: `"Portfolio Contact" <${user}>`,
-      replyTo: user,
+      replyTo: mail,
       to: RECIPIENT,
       subject: `New message from ${name}`,
-      text: `Name: ${name}\n\n${message}`,
+      text: `Name: ${name}\nMail: ${mail}\n\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; background: #0B1020; border-radius: 12px; color: #D8E7FF;">
           <h2 style="margin: 0 0 16px; color: #D8E7FF;">New portfolio message</h2>
@@ -64,6 +65,10 @@ export async function POST(request: Request) {
             <tr>
               <td style="padding: 8px 0; color: #64748B; width: 90px; vertical-align: top;">Name</td>
               <td style="padding: 8px 0; color: #D8E7FF;">${escapeHtml(name)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 0; color: #64748B; width: 90px; vertical-align: top;">Mail</td>
+              <td style="padding: 8px 0; color: #D8E7FF;">${escapeHtml(mail)}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #64748B; width: 90px; vertical-align: top;">Message</td>
@@ -77,7 +82,7 @@ export async function POST(request: Request) {
     console.error("Contact mail error:", error);
     return NextResponse.json(
       { error: "Failed to send message. Please try again later." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 

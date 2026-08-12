@@ -9,23 +9,29 @@ type Status = "idle" | "sending" | "success" | "error";
 
 export default function Contact() {
   const [name, setName] = useState("");
+  const [mail, setMail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    if (!name.trim() || !mail.trim() || !message.trim()) return;
     setStatus("sending");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), message: message.trim() }),
+        body: JSON.stringify({
+          name: name.trim(),
+          mail: mail.trim(),
+          message: message.trim(),
+        }),
       });
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
       setName("");
+      setMail("");
       setMessage("");
     } catch {
       setStatus("error");
@@ -75,6 +81,19 @@ export default function Contact() {
                   aria-label="Your name"
                   required
                   maxLength={120}
+                  className="w-full px-6 py-4 rounded-2xl input-glass text-[#D8E7FF] text-sm placeholder:text-[#64748B] transition-all duration-300 focus:outline-none focus:border-[rgba(168,200,255,0.3)]"
+                />
+              </div>
+
+              <div className="relative">
+                <input
+                  type="email"
+                  value={mail}
+                  onChange={(e) => setMail(e.target.value)}
+                  placeholder="Mail"
+                  aria-label="Your email"
+                  required
+                  maxLength={254}
                   className="w-full px-6 py-4 rounded-2xl input-glass text-[#D8E7FF] text-sm placeholder:text-[#64748B] transition-all duration-300 focus:outline-none focus:border-[rgba(168,200,255,0.3)]"
                 />
               </div>
