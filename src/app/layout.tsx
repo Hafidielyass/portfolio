@@ -13,12 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Elyass Hafidi | Full-Stack Engineer",
+  title: "Elyass Hafidi | DevOps Engineer",
   description:
-    "A modern futuristic developer portfolio built with Next.js, showcasing full-stack development, AI, and cybersecurity expertise.",
+    "Portfolio of Elyass Hafidi, DevOps Engineer at CAP Holding, covering CI/CD, cloud infrastructure, containers, and full-stack development.",
   keywords: [
+    "devops",
     "developer",
     "portfolio",
+    "ci/cd",
+    "docker",
+    "kubernetes",
+    "aws",
     "full-stack",
     "next.js",
     "react",
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Elyass Hafidi",
-    description: "Full-Stack Developer & AI Engineer",
+    description: "DevOps Engineer at CAP Holding",
     type: "website",
   },
 };

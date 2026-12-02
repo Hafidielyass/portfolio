@@ -75,17 +75,17 @@ export default function AboutContent() {
         variants={item}
         className="mt-6 text-sm sm:text-[15px] text-[#8FA4C8] leading-[180%]"
       >
-        I&apos;m a software engineer with a strong focus on building scalable,
-        modern web applications. I enjoy working across the stack, from
-        designing clean APIs and robust databases to crafting responsive,
-        intuitive UIs.
+        I&apos;m a DevOps Engineer at CAP Holding, focused on building and
+        running reliable infrastructure: CI/CD pipelines, containerized
+        deployments, cloud environments, and the automation that keeps them
+        scalable and secure.
       </motion.p>
 
       <div className="mt-10 space-y-8">
         <Subsection
           icon={<Code2 className="w-4 h-4" />}
-          heading=" I Can Develop What You Need"
-          text="I’ve built full‑stack applications with Node.js, React, and PostgreSQL/MongoDB, including auth, dashboards, and real‑time features, and I’m comfortable with REST APIs, data visualization, and automation using Docker and n8n."
+          heading="From Code to Production"
+          text="With a full‑stack background in Node.js, React, and PostgreSQL/MongoDB, I understand the applications I deploy. Day to day I work with Docker, Kubernetes, AWS, CI/CD pipelines, and automation tools like n8n to ship and operate services reliably."
         />
 
         <Subsection

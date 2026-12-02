@@ -79,7 +79,7 @@ export default function Hero() {
               className="mt-8 flex items-center justify-center gap-3 text-lg sm:text-xl text-[#A8C8FF] font-medium tracking-[0.08em]"
             >
               <span className="w-8 h-[1px] bg-[rgba(140,170,255,0.3)]" />
-              Software engineer
+              DevOps engineer
               <motion.span
                 animate={{ opacity: [0, 1, 0] }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
