@@ -59,13 +59,13 @@ export default function Navbar() {
           href="#contact"
           onClick={scrollToContact}
           className="group flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#273659] hover:bg-[#3A5284] border border-[rgba(140,170,255,0.12)] text-[#B6CBFF] text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(120,160,255,0.15)]"
-          aria-label="Hire me"
+          aria-label="Contact me"
         >
           <span className="relative flex w-2 h-2">
             <span className="absolute inline-flex h-full w-full rounded-full bg-[#A8C8FF] opacity-60 animate-ping" />
             <span className="relative inline-flex w-2 h-2 rounded-full bg-[#A8C8FF] shadow-[0_0_10px_rgba(168,200,255,0.8)]" />
           </span>
-          <span className="hidden sm:inline">Hire Me</span>
+          <span className="hidden sm:inline">Contact Me</span>
         </Link>
       </div>
     </motion.nav>

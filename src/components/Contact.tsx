@@ -52,9 +52,9 @@ export default function Contact() {
               Contact
             </span>
             <h2 className="mt-8 text-4xl md:text-5xl lg:text-6xl font-bold text-[#D8E7FF] leading-[110%]">
-              Let&apos;s work together and create something amazing!
+              Have a question or just want to connect?
               <br />
-              <span className="text-[#8FA4C8]">Hire Me</span>
+              <span className="text-[#8FA4C8]">Contact Me</span>
             </h2>
           </motion.div>
 
